@@ -1,673 +1,359 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="SMA 33기 카이로스 코스 설문조사">
-    <meta property="og:description" content="교육 수료 설문조사에 참여해주세요. 모바일에서 바로 응답 가능합니다.">
-    <meta property="og:type" content="website">
-    <meta name="description" content="SMA 33기 카이로스 코스 교육 수료 설문조사">
-    <title>SMA 33기 카이로스 설문조사</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 10px;
-        }
-        
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            overflow: hidden;
-        }
-        
-        .header {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            color: white;
-            padding: 25px 20px;
-            text-align: center;
-        }
-        
-        .header h1 {
-            font-size: 1.8rem;
-            margin-bottom: 8px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        }
-        
-        .header p {
-            opacity: 0.9;
-            font-size: 0.95rem;
-        }
-        
-        .welcome-message {
-            background: linear-gradient(45deg, #e8f5e8, #f0f8ff);
-            padding: 20px;
-            text-align: center;
-            border-bottom: 3px solid #4facfe;
-        }
-        
-        .welcome-message h2 {
-            color: #2c3e50;
-            margin-bottom: 10px;
-            font-size: 1.3rem;
-        }
-        
-        .welcome-message p {
-            color: #555;
-            font-size: 0.9rem;
-        }
-        
-        .form-container {
-            padding: 25px 20px;
-        }
-        
-        .basic-info {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 25px;
-            border-left: 4px solid #4facfe;
-        }
-        
-        .form-group {
-            margin-bottom: 20px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: bold;
-            color: #2c3e50;
-            font-size: 0.95rem;
-        }
-        
-        .required {
-            color: #e74c3c;
-        }
-        
-        .form-group input[type="text"],
-        .form-group input[type="date"],
-        .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #e9ecef;
-            border-radius: 8px;
-            font-size: 16px;
-            transition: border-color 0.3s;
-            font-family: inherit;
-        }
-        
-        .form-group input[type="text"]:focus,
-        .form-group input[type="date"]:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #4facfe;
-            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
-        }
-        
-        .form-group textarea {
-            min-height: 90px;
-            resize: vertical;
-        }
-        
-        .checkbox-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 8px;
-        }
-        
-        .checkbox-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 12px;
-            background: #f8f9fa;
-            border-radius: 20px;
-            transition: background-color 0.3s;
-        }
-        
-        .checkbox-item:hover {
-            background: #e9ecef;
-        }
-        
-        .checkbox-item input[type="checkbox"],
-        .checkbox-item input[type="radio"] {
-            width: 18px;
-            height: 18px;
-            cursor: pointer;
-        }
-        
-        .checkbox-item label {
-            margin: 0;
-            font-weight: normal;
-            cursor: pointer;
-            font-size: 0.9rem;
-        }
-        
-        .basic-info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 15px;
-            align-items: end;
-        }
-        
-        .question-section {
-            background: #fff;
-            border: 1px solid #e9ecef;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 18px;
-            transition: box-shadow 0.3s;
-            position: relative;
-        }
-        
-        .question-section:hover {
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-        }
-        
-        .question-number {
-            background: #4facfe;
-            color: white;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            margin-bottom: 10px;
-            font-size: 0.9rem;
-        }
-        
-        .sub-question {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 15px;
-        }
-        
-        .submit-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 16px 40px;
-            border: none;
-            border-radius: 50px;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 25px;
-            transition: transform 0.3s, box-shadow 0.3s;
-            font-family: inherit;
-        }
-        
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-        }
-        
-        .submit-btn:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-            transform: none;
-        }
-        
-        .validation-message {
-            color: #e74c3c;
-            font-size: 13px;
-            margin-top: 4px;
-            display: none;
-        }
-        
-        .success-message {
-            background: #d4edda;
-            color: #155724;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border: 1px solid #c3e6cb;
-            display: none;
-            animation: slideIn 0.5s ease-out;
-            text-align: center;
-        }
-        
-        .loading-message {
-            background: #fff3cd;
-            color: #856404;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border: 1px solid #ffeaa7;
-            display: none;
-            text-align: center;
-        }
-        
-        .error-message {
-            background: #f8d7da;
-            color: #721c24;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border: 1px solid #f5c6cb;
-            display: none;
-            text-align: center;
-        }
-        
-        .quote-section {
-            background: linear-gradient(45deg, #e8f4f8, #f0f8ff);
-            padding: 20px;
-            border-radius: 10px;
-            margin: 25px 0;
-            border-left: 4px solid #4facfe;
-        }
-        
-        .quote-section h3 {
-            color: #2c3e50;
-            margin-bottom: 12px;
-            font-size: 1.1rem;
-            line-height: 1.4;
-        }
-        
-        .quote-section p {
-            font-weight: bold;
-            color: #34495e;
-            font-size: 0.95rem;
-        }
-        
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        @media (max-width: 768px) {
-            body {
-                padding: 5px;
-            }
-            
-            .basic-info-grid {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-            
-            .checkbox-group {
-                flex-direction: column;
-                gap: 8px;
-            }
-            
-            .form-container {
-                padding: 20px 15px;
-            }
-            
-            .header h1 {
-                font-size: 1.5rem;
-            }
-            
-            .question-section {
-                padding: 15px;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .header {
-                padding: 20px 15px;
-            }
-            
-            .welcome-message {
-                padding: 15px;
-            }
-            
-            .basic-info {
-                padding: 15px;
-            }
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>📋 카이로스 코스 교육 수료 설문지</h1>
-            <p>SMA 33기 교육 훈련생 대상</p>
-        </div>
-        
-        <div class="welcome-message">
-            <h2>🙏 설문조사에 참여해주셔서 감사합니다</h2>
-            <p>교육과정 개선을 위한 소중한 의견을 들려주세요. 모든 응답은 자동으로 구글 시트에 저장됩니다.</p>
-        </div>
-        
-        <div class="form-container">
-            <div class="loading-message" id="loadingMessage">
-                📤 설문을 제출하고 있습니다... 잠시만 기다려주세요.
-            </div>
-            
-            <div class="success-message" id="successMessage">
-                ✅ 설문이 성공적으로 제출되었습니다!<br>
-                <small>구글 시트에 저장되고 관리자에게 이메일 알림이 전송됩니다.</small>
-            </div>
-            
-            <div class="error-message" id="errorMessage">
-                ❌ 제출 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.
-            </div>
-            
-            <form id="surveyForm">
-                <div class="basic-info">
-                    <h3 style="margin-bottom: 15px; color: #2c3e50;">👤 기본 정보 <span class="required">*</span></h3>
-                    <div class="basic-info-grid">
-                        <div class="form-group">
-                            <label for="name">이름 <span class="required">*</span></label>
-                            <input type="text" id="name" name="name" placeholder="홍길동" required>
-                            <div class="validation-message">이름을 입력해주세요.</div>
-                        </div>
-                        <div class="form-group">
-                            <label for="group">조 <span class="required">*</span></label>
-                            <input type="text" id="group" name="group" placeholder="예: 1조" required>
-                            <div class="validation-message">조를 입력해주세요.</div>
-                        </div>
-                        <div class="form-group">
-                            <label for="date">작성 일시 <span class="required">*</span></label>
-                            <input type="date" id="date" name="date" required>
-                            <div class="validation-message">날짜를 선택해주세요.</div>
-                        </div>
-                    </div>
-                </div>
+// Google Apps Script 코드 - 카이로스 설문조사 자동 취합 시스템
+// 오류 수정 버전
 
-                <div class="question-section">
-                    <div class="question-number">1</div>
-                    <div class="form-group">
-                        <label for="q1">여러분은 카이로스 코스를 통해 어떤 유익과 어떤 영향을 받았습니까? <span class="required">*</span></label>
-                        <textarea id="q1" name="q1" placeholder="카이로스 코스를 통해 받은 유익과 영향에 대해 자세히 작성해주세요." required></textarea>
-                        <div class="validation-message">이 질문은 필수 응답입니다.</div>
-                    </div>
-                </div>
+// 설정값들
+const EMAIL_RECIPIENT = 'syrsma2025@gmail.com'; // 알림받을 이메일
+const SHEET_NAME = '카이로스설문응답'; // 시트 이름
+const COURSE_NAME = 'SMA 33기 교육 훈련생'; // 과정명
 
-                <div class="question-section">
-                    <div class="question-number">2</div>
-                    <div class="form-group">
-                        <label for="q2">카이로스 코스 중에서 가장 인상 깊었던 요소, 순서, 일정은 무엇입니까? <span class="required">*</span></label>
-                        <textarea id="q2" name="q2" placeholder="가장 인상 깊었던 부분에 대해 구체적으로 작성해주세요." required></textarea>
-                        <div class="validation-message">이 질문은 필수 응답입니다.</div>
-                    </div>
-                </div>
+/**
+ * 웹앱 POST 요청 처리 함수
+ */
+function doPost(e) {
+  // 에러 핸들링 강화
+  try {
+    Logger.log('doPost 함수 시작');
+    
+    // 요청 데이터 확인
+    if (!e || !e.postData || !e.postData.contents) {
+      throw new Error('요청 데이터가 없습니다.');
+    }
+    
+    Logger.log('받은 데이터: ' + e.postData.contents);
+    
+    // JSON 데이터 파싱
+    let data;
+    try {
+      data = JSON.parse(e.postData.contents);
+    } catch (parseError) {
+      Logger.log('JSON 파싱 오류: ' + parseError.toString());
+      throw new Error('잘못된 JSON 형식입니다.');
+    }
+    
+    // 데이터 유효성 검사
+    if (!data.name || !data.group || !data.q1) {
+      throw new Error('필수 데이터가 누락되었습니다.');
+    }
+    
+    // 구글 시트에 데이터 저장
+    Logger.log('구글 시트에 데이터 저장 시작');
+    const result = saveToSheet(data);
+    Logger.log('구글 시트 저장 완료: ' + JSON.stringify(result));
+    
+    // 이메일 알림 발송
+    Logger.log('이메일 발송 시작');
+    sendEmailNotification(data, result.rowNumber, result.totalResponses);
+    Logger.log('이메일 발송 완료');
+    
+    // 성공 응답 반환
+    const response = {
+      status: 'success',
+      message: '설문이 성공적으로 저장되었습니다',
+      responseCount: result.totalResponses,
+      timestamp: new Date().toISOString()
+    };
+    
+    Logger.log('응답 반환: ' + JSON.stringify(response));
+    
+    return ContentService
+      .createTextOutput(JSON.stringify(response))
+      .setMimeType(ContentService.MimeType.JSON);
+      
+  } catch (error) {
+    // 에러 로깅
+    Logger.log('doPost 에러: ' + error.toString());
+    console.error('Error in doPost:', error);
+    
+    // 에러 응답 반환
+    const errorResponse = {
+      status: 'error',
+      message: error.toString(),
+      timestamp: new Date().toISOString()
+    };
+    
+    return ContentService
+      .createTextOutput(JSON.stringify(errorResponse))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
 
-                <div class="question-section">
-                    <div class="question-number">3</div>
-                    <div class="form-group">
-                        <label>카이로스 코스 중에서 교제를 얼마나 읽었습니까? <span class="required">*</span></label>
-                        <div class="checkbox-group">
-                            <div class="checkbox-item">
-                                <input type="radio" id="reading_30" name="reading_percentage" value="30%" required>
-                                <label for="reading_30">30%</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" id="reading_50" name="reading_percentage" value="50%" required>
-                                <label for="reading_50">50%</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" id="reading_70" name="reading_percentage" value="70%" required>
-                                <label for="reading_70">70%</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" id="reading_90" name="reading_percentage" value="90%" required>
-                                <label for="reading_90">90%</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" id="reading_100" name="reading_percentage" value="100%" required>
-                                <label for="reading_100">100%</label>
-                            </div>
-                        </div>
-                        <div class="validation-message">교재 읽기 비율을 선택해주세요.</div>
-                    </div>
-                </div>
+/**
+ * GET 요청 처리 (테스트용)
+ */
+function doGet(e) {
+  Logger.log('doGet 함수 호출');
+  
+  const response = {
+    status: 'running',
+    message: '카이로스 설문조사 API가 정상적으로 작동 중입니다.',
+    timestamp: new Date().toISOString(),
+    course: COURSE_NAME
+  };
+  
+  return ContentService
+    .createTextOutput(JSON.stringify(response))
+    .setMimeType(ContentService.MimeType.JSON);
+}
 
-                <div class="question-section">
-                    <div class="question-number">4</div>
-                    <div class="form-group">
-                        <label for="q4">카이로스 코스가 개선되기 위한 제안을 요청드립니다</label>
-                        <textarea id="q4" name="q4" placeholder="개선 제안 사항을 작성해주세요. (선택사항)"></textarea>
-                    </div>
-                </div>
+/**
+ * 구글 시트에 데이터 저장
+ */
+function saveToSheet(data) {
+  try {
+    Logger.log('saveToSheet 함수 시작');
+    
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (!ss) {
+      throw new Error('활성화된 스프레드시트가 없습니다.');
+    }
+    
+    let sheet = ss.getSheetByName(SHEET_NAME);
+    
+    // 시트가 없으면 생성
+    if (!sheet) {
+      Logger.log('새 시트 생성: ' + SHEET_NAME);
+      sheet = ss.insertSheet(SHEET_NAME);
+      
+      // 헤더 행 추가
+      const headers = [
+        '제출시간', '이름', '조', '작성일', 
+        '1.유익과영향', '2.인상깊은요소', '3.교재읽기비율', 
+        '4.개선제안', '5.코스소개', '5-1.소개인용허가',
+        '6.퍼실리테이터희망', '6-1.연락처', '7.전하고싶은말',
+        '8.실천계획', '9.삶의조정'
+      ];
+      
+      const headerRange = sheet.getRange(1, 1, 1, headers.length);
+      headerRange.setValues([headers]);
+      
+      // 헤더 스타일링
+      headerRange.setBackground('#4285f4');
+      headerRange.setFontColor('#ffffff');
+      headerRange.setFontWeight('bold');
+      headerRange.setWrap(true);
+      
+      Logger.log('헤더 생성 완료');
+    }
+    
+    // 데이터 행 준비
+    const newRow = [
+      data.timestamp || new Date().toISOString(),
+      data.name || '',
+      data.group || '',
+      data.date || '',
+      data.q1 || '',
+      data.q2 || '',
+      data.reading_percentage || '',
+      data.q4 || '',
+      data.q5 || '',
+      data.quote_permission || '',
+      data.facilitator || '',
+      data.phone || '',
+      data.q7 || '',
+      data.q8 || '',
+      data.q9 || ''
+    ];
+    
+    Logger.log('데이터 행 준비 완료: ' + JSON.stringify(newRow));
+    
+    // 데이터 추가
+    sheet.appendRow(newRow);
+    Logger.log('데이터 추가 완료');
+    
+    // 현재 행 번호와 총 응답 수
+    const lastRow = sheet.getLastRow();
+    const totalResponses = lastRow - 1; // 헤더 제외
+    
+    // 새로 추가된 행 스타일링
+    const newRowRange = sheet.getRange(lastRow, 1, 1, newRow.length);
+    newRowRange.setBorder(true, true, true, true, true, true);
+    
+    // 홀수/짝수 행 배경색
+    if (lastRow % 2 === 0) {
+      newRowRange.setBackground('#f8f9fa');
+    }
+    
+    Logger.log('스타일링 완료');
+    
+    return {
+      rowNumber: lastRow,
+      totalResponses: totalResponses
+    };
+    
+  } catch (error) {
+    Logger.log('saveToSheet 에러: ' + error.toString());
+    throw new Error('시트 저장 실패: ' + error.message);
+  }
+}
 
-                <div class="question-section">
-                    <div class="question-number">5</div>
-                    <div class="form-group">
-                        <label for="q5">다른 사람에게 카이로스 코스를 어떻게 소개할 수 있습니까? <span class="required">*</span></label>
-                        <textarea id="q5" name="q5" placeholder="간략히 3줄로 작성해주세요." style="height: 80px;" required></textarea>
-                        <div class="validation-message">이 질문은 필수 응답입니다.</div>
-                        
-                        <div class="sub-question">
-                            <label>카이로스 코스 홍보시 여러분의 소개를 인용해도 됩니까?</label>
-                            <div class="checkbox-group">
-                                <div class="checkbox-item">
-                                    <input type="radio" id="quote_yes" name="quote_permission" value="예">
-                                    <label for="quote_yes">✅ 예</label>
-                                </div>
-                                <div class="checkbox-item">
-                                    <input type="radio" id="quote_no" name="quote_permission" value="아니오">
-                                    <label for="quote_no">❌ 아니오</label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+// 이메일 알림 발송
+function sendEmailNotification(data, rowNumber, totalResponses) {
+  const subject = `[카이로스 설문] 새로운 응답 접수 - ${COURSE_NAME} (${totalResponses}명 응답)`;
+  
+  const emailBody = `
+<h2>카이로스 코스 설문 응답이 접수되었습니다</h2>
 
-                <div class="question-section">
-                    <div class="question-number">6</div>
-                    <div class="form-group">
-                        <label>앞으로 카이로스 코스 퍼실리테이터로 섬기기 원하십니까?</label>
-                        <div class="checkbox-group">
-                            <div class="checkbox-item">
-                                <input type="radio" id="facilitator_yes" name="facilitator" value="예">
-                                <label for="facilitator_yes">✅ 예</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" id="facilitator_no" name="facilitator" value="아니오">
-                                <label for="facilitator_no">❌ 아니오</label>
-                            </div>
-                        </div>
-                        
-                        <div class="sub-question" id="phoneSection" style="display: none;">
-                            <label for="phone">📞 휴대전화</label>
-                            <input type="text" id="phone" name="phone" placeholder="010-0000-0000">
-                        </div>
-                    </div>
-                </div>
+<div style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0;">
+  <h3>📊 응답 현황</h3>
+  <p><strong>과정명:</strong> ${COURSE_NAME}</p>
+  <p><strong>총 응답 수:</strong> ${totalResponses}명</p>
+  <p><strong>제출 시간:</strong> ${new Date(data.timestamp).toLocaleString('ko-KR')}</p>
+</div>
 
-                <div class="question-section">
-                    <div class="question-number">7</div>
-                    <div class="form-group">
-                        <label for="q7">SMA 대표간사, 한국 카이로스 등에게 전하고 싶은 말씀을 자유롭게 기록해 주세요</label>
-                        <textarea id="q7" name="q7" placeholder="자유롭게 작성해주세요. (선택사항)"></textarea>
-                    </div>
-                </div>
+<div style="background-color: #e8f4f8; padding: 15px; border-radius: 5px; margin: 10px 0;">
+  <h3>👤 응답자 정보</h3>
+  <p><strong>이름:</strong> ${data.name}</p>
+  <p><strong>조:</strong> ${data.group}</p>
+  <p><strong>작성일:</strong> ${data.date}</p>
+</div>
 
-                <div class="quote-section">
-                    <h3>
-                        📺 1과 영상 아브라함 커넥션에서 랄프 윈터는 도슨 트로트맨의 말을 인용하면서<br>
-                        <em>"만일 여러분이 멀리 볼 수 없다면 볼수 있는 만큼 앞으로 나가라"</em>고 했습니다
-                    </h3>
-                    <p>다음의 질문에 최선을 다해 답해주세요 🙏</p>
-                </div>
+<div style="background-color: #fff3cd; padding: 15px; border-radius: 5px; margin: 10px 0;">
+  <h3>📝 주요 응답 내용</h3>
+  
+  <h4>1. 카이로스 코스를 통한 유익과 영향</h4>
+  <p style="background: white; padding: 10px; border-left: 3px solid #4285f4;">${data.q1}</p>
+  
+  <h4>2. 가장 인상 깊었던 요소</h4>
+  <p style="background: white; padding: 10px; border-left: 3px solid #4285f4;">${data.q2}</p>
+  
+  <h4>3. 교재 읽기 비율</h4>
+  <p style="background: white; padding: 10px; border-left: 3px solid #4285f4;">${data.reading_percentage}</p>
+  
+  ${data.q4 ? `<h4>4. 개선 제안</h4><p style="background: white; padding: 10px; border-left: 3px solid #4285f4;">${data.q4}</p>` : ''}
+  
+  <h4>5. 코스 소개 방법</h4>
+  <p style="background: white; padding: 10px; border-left: 3px solid #4285f4;">${data.q5}</p>
+  <p><strong>소개 인용 허가:</strong> ${data.quote_permission || '미응답'}</p>
+  
+  <h4>6. 퍼실리테이터 희망</h4>
+  <p><strong>희망 여부:</strong> ${data.facilitator || '미응답'}</p>
+  ${data.phone ? `<p><strong>연락처:</strong> ${data.phone}</p>` : ''}
+  
+  ${data.q7 ? `<h4>7. 전하고 싶은 말</h4><p style="background: white; padding: 10px; border-left: 3px solid #4285f4;">${data.q7}</p>` : ''}
+  
+  <h4>8. 실천 계획</h4>
+  <p style="background: white; padding: 10px; border-left: 3px solid #4285f4;">${data.q8}</p>
+  
+  <h4>9. 삶의 조정</h4>
+  <p style="background: white; padding: 10px; border-left: 3px solid #4285f4;">${data.q9}</p>
+</div>
 
-                <div class="question-section">
-                    <div class="question-number">8</div>
-                    <div class="form-group">
-                        <label for="q8">카이로스 코스를 통해 얻은 깨달음, 원리, 도전을 여러분의 삶에 통합하기 위해 어떤 실천을 하겠습니까? 수료 후에 여러분의 다음 단계를 위해 누구와 의논하고 함께 기도하겠습니까? <span class="required">*</span></label>
-                        <textarea id="q8" name="q8" placeholder="구체적인 실천 계획과 함께할 사람에 대해 작성해주세요." required></textarea>
-                        <div class="validation-message">이 질문은 필수 응답입니다.</div>
-                    </div>
-                </div>
+<div style="background-color: #d4edda; padding: 15px; border-radius: 5px; margin: 10px 0;">
+  <h3>📊 구글 시트 확인</h3>
+  <p>전체 응답 데이터는 <a href="${SpreadsheetApp.getActiveSpreadsheet().getUrl()}" target="_blank">구글 시트</a>에서 확인할 수 있습니다.</p>
+  <p>새로운 응답이 ${rowNumber}번째 행에 저장되었습니다.</p>
+</div>
 
-                <div class="question-section">
-                    <div class="question-number">9</div>
-                    <div class="form-group">
-                        <label for="q9">하나님의 선교 속에서 여러분이 감당할 소명을 위해 여러분의 삶은 어떻게 조정되어야 하나요? <span class="required">*</span></label>
-                        <textarea id="q9" name="q9" placeholder="소명을 위한 삶의 조정 방향에 대해 작성해주세요." required></textarea>
-                        <div class="validation-message">이 질문은 필수 응답입니다.</div>
-                    </div>
-                </div>
+<hr>
+<p style="color: #666; font-size: 12px;">
+이 메일은 카이로스 코스 설문조사 시스템에서 자동으로 발송되었습니다.<br>
+${COURSE_NAME} - 현재 ${totalResponses}명이 응답했습니다.
+</p>
+`;
 
-                <button type="submit" class="submit-btn" id="submitBtn">📤 설문 제출하기</button>
-            </form>
-        </div>
-    </div>
+  try {
+    MailApp.sendEmail({
+      to: EMAIL_RECIPIENT,
+      subject: subject,
+      htmlBody: emailBody
+    });
+    
+    console.log(`이메일 발송 완료: ${EMAIL_RECIPIENT}`);
+    
+  } catch (error) {
+    console.error('이메일 발송 실패:', error);
+  }
+}
 
-    <script>
-        // 구글 Apps Script 웹앱 URL
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx2H4bJa1M6ZdSfZ5PI01zXMono05lO_s-neghpNb5v_kmYz94w7b5iRUBCdMfZwqmZ/exec';
-        
-        // 퍼실리테이터 예 선택시 전화번호 필드 표시
-        document.addEventListener('DOMContentLoaded', function() {
-            const facilitatorYes = document.getElementById('facilitator_yes');
-            const facilitatorNo = document.getElementById('facilitator_no');
-            const phoneSection = document.getElementById('phoneSection');
-            
-            facilitatorYes.addEventListener('change', function() {
-                if (this.checked) {
-                    phoneSection.style.display = 'block';
-                }
-            });
-            
-            facilitatorNo.addEventListener('change', function() {
-                if (this.checked) {
-                    phoneSection.style.display = 'none';
-                    document.getElementById('phone').value = '';
-                }
-            });
-            
-            // 오늘 날짜 기본값 설정
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('date').value = today;
-        });
+// 설문 완료 알림
+function sendCompletionNotification(totalResponses) {
+  const subject = `🎉 [카이로스 설문] 모든 응답 완료! (${totalResponses}/${TOTAL_STUDENTS})`;
+  
+  const emailBody = `
+<h2>🎉 카이로스 코스 설문조사가 완료되었습니다!</h2>
 
-        // 폼 제출 처리
-        document.getElementById('surveyForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            if (!validateForm()) {
-                return;
-            }
-            
-            // 로딩 메시지 표시
-            document.getElementById('loadingMessage').style.display = 'block';
-            document.getElementById('successMessage').style.display = 'none';
-            document.getElementById('errorMessage').style.display = 'none';
-            document.getElementById('submitBtn').disabled = true;
-            document.getElementById('submitBtn').textContent = '⏳ 제출 중...';
-            
-            const formData = new FormData(this);
-            const data = {
-                timestamp: new Date().toISOString(),
-                name: formData.get('name'),
-                group: formData.get('group'),
-                date: formData.get('date'),
-                q1: formData.get('q1'),
-                q2: formData.get('q2'),
-                reading_percentage: formData.get('reading_percentage'),
-                q4: formData.get('q4') || '',
-                q5: formData.get('q5'),
-                quote_permission: formData.get('quote_permission') || '',
-                facilitator: formData.get('facilitator') || '',
-                phone: formData.get('phone') || '',
-                q7: formData.get('q7') || '',
-                q8: formData.get('q8'),
-                q9: formData.get('q9')
-            };
-            
-            // 구글 시트에 데이터 전송
-            submitToGoogleSheets(data);
-        });
+<div style="background-color: #d4edda; padding: 20px; border-radius: 10px; text-align: center; margin: 20px 0;">
+  <h3 style="color: #155724;">축하합니다! 모든 교육생의 응답이 완료되었습니다.</h3>
+  <p style="font-size: 18px; font-weight: bold; color: #155724;">
+    총 ${totalResponses}명 / ${TOTAL_STUDENTS}명 (100% 완료)
+  </p>
+</div>
 
-        function submitToGoogleSheets(data) {
-            // 실제 Google Sheets 전송
-            fetch(SCRIPT_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(data)
-            })
-            .then(() => {
-                // no-cors 모드에서는 응답을 확인할 수 없으므로 성공으로 가정
-                document.getElementById('loadingMessage').style.display = 'none';
-                document.getElementById('successMessage').style.display = 'block';
-                document.getElementById('submitBtn').disabled = false;
-                document.getElementById('submitBtn').textContent = '📤 설문 제출하기';
-                
-                // 폼 리셋
-                document.getElementById('surveyForm').reset();
-                document.getElementById('phoneSection').style.display = 'none';
-                
-                // 오늘 날짜 다시 설정
-                const today = new Date().toISOString().split('T')[0];
-                document.getElementById('date').value = today;
-                
-                // 페이지 상단으로 스크롤
-                window.scrollTo({top: 0, behavior: 'smooth'});
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                document.getElementById('loadingMessage').style.display = 'none';
-                document.getElementById('errorMessage').style.display = 'block';
-                document.getElementById('submitBtn').disabled = false;
-                document.getElementById('submitBtn').textContent = '📤 설문 제출하기';
-            });
-        }
+<div style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0;">
+  <h3>📊 최종 결과 확인</h3>
+  <p>모든 응답 데이터는 <a href="${SpreadsheetApp.getActiveSpreadsheet().getUrl()}" target="_blank">구글 시트</a>에서 확인할 수 있습니다.</p>
+  <p>데이터 분석 및 보고서 작성에 활용하시기 바랍니다.</p>
+</div>
 
-        function validateForm() {
-            const requiredFields = [
-                'name', 'group', 'date', 'q1', 'q2', 'reading_percentage', 'q5', 'q8', 'q9'
-            ];
-            
-            let isValid = true;
-            
-            requiredFields.forEach(field => {
-                const element = document.getElementsByName(field)[0];
-                const validationMsg = element.parentNode.querySelector('.validation-message');
-                
-                if (!element.value || (element.type === 'radio' && !document.querySelector(`input[name="${field}"]:checked`))) {
-                    if (validationMsg) {
-                        validationMsg.style.display = 'block';
-                    }
-                    element.style.borderColor = '#e74c3c';
-                    isValid = false;
-                } else {
-                    if (validationMsg) {
-                        validationMsg.style.display = 'none';
-                    }
-                    element.style.borderColor = '#e9ecef';
-                }
-            });
-            
-            if (!isValid) {
-                // 첫 번째 오류 필드로 스크롤
-                const firstError = document.querySelector('.validation-message[style*="block"]');
-                if (firstError) {
-                    firstError.parentNode.parentNode.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-            }
-            
-            return isValid;
-        }
-    </script>
-</body>
-</html>
+<div style="background-color: #e8f4f8; padding: 15px; border-radius: 5px; margin: 10px 0;">
+  <h3>🔍 추천 활용 방법</h3>
+  <ul>
+    <li>구글 시트에서 데이터를 Excel로 내보내기</li>
+    <li>응답 내용별 키워드 분석</li>
+    <li>교재 읽기 비율 통계 분석</li>
+    <li>퍼실리테이터 희망자 명단 정리</li>
+    <li>개선 제안사항 종합 검토</li>
+  </ul>
+</div>
+
+<hr>
+<p style="color: #666; font-size: 12px;">
+카이로스 코스 설문조사 시스템 - 자동 완료 알림<br>
+완료 시간: ${new Date().toLocaleString('ko-KR')}
+</p>
+`;
+
+  try {
+    MailApp.sendEmail({
+      to: EMAIL_RECIPIENT,
+      subject: subject,
+      htmlBody: emailBody
+    });
+    
+    console.log('설문 완료 알림 발송 완료');
+  } catch (error) {
+    console.error('완료 알림 발송 실패:', error);
+  }
+}
+
+// 수동으로 현재 상황 확인 (개발/테스트용)
+function checkCurrentStatus() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName(SHEET_NAME);
+  
+  if (!sheet) {
+    console.log('아직 응답이 없습니다.');
+    return;
+  }
+  
+  const totalResponses = sheet.getLastRow() - 1; // 헤더 제외
+  console.log(`${COURSE_NAME} 현재 응답 수: ${totalResponses}명`);
+  
+  return totalResponses;
+}
+
+// 테스트 데이터 생성 (개발/테스트용)
+function createTestData() {
+  const testData = {
+    timestamp: new Date().toISOString(),
+    name: 'SMA 33기 테스트',
+    group: '테스트조',
+    date: '2025-09-26',
+    q1: '카이로스 코스를 통해 선교에 대한 새로운 시각을 얻었습니다.',
+    q2: '아브라함 커넥션 영상이 가장 인상 깊었습니다.',
+    reading_percentage: '90%',
+    q4: '더 많은 실습 기회가 있으면 좋겠습니다.',
+    q5: '삶을 변화시키는 선교 교육\n세계관을 바꾸는 코스\n강력히 추천합니다',
+    quote_permission: '예',
+    facilitator: '예',
+    phone: '010-1234-5678',
+    q7: '감사합니다.',
+    q8: '매일 기도하고 성경 읽기를 실천하겠습니다. 목사님과 의논하겠습니다.',
+    q9: '선교 헌신을 위해 더 많은 시간을 드리겠습니다.'
+  };
+  
+  const result = saveToSheet(testData);
+  sendEmailNotification(testData, result.rowNumber, result.totalResponses);
+  
+  console.log('테스트 데이터 생성 완료');
+}
